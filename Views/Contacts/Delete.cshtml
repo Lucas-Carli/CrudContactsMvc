@@ -1,0 +1,26 @@
+﻿@model CrudContactMVC.Models.Contact
+@{
+    ViewData["Title"] = "Eliminar Contacto";
+}
+<h1 class="text-primary">Eliminar Contacto</h1>
+<p class="text-danger">¿Estás seguro que deseas eliminar este contacto?</p>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Email)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Phone)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Phone)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Address)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+</dl>
+
+<form asp-action="DeleteConfirmed" method="POST">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Eliminar" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+</form>
